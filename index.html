@@ -222,6 +222,118 @@
       border-color: var(--warn-border);
     }
 
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .kpi-card.clickable:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .kpi-card.clickable:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .kpi-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .savings-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .savings-summary strong {
+      font-size: 1.15rem;
+    }
+
+    .savings-summary span {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .savings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .savings-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .savings-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .savings-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .savings-item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .savings-item-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .savings-item-price strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .savings-item-price small {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .savings-item-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .kpi-card.highlight-warn .kpi-label,
     .kpi-card.highlight-warn .kpi-value,
     .kpi-card.highlight-warn .kpi-sub {
@@ -1192,8 +1304,11 @@
         <span class="kpi-value" id="kpi-soon">R$ 0,00</span>
         <span class="kpi-sub" id="kpi-soon-count">0 assinaturas</span>
       </div>
-      <div class="kpi-card highlight-warn">
-        <span class="kpi-label" id="kpi-savings-label">Economia Potencial</span>
+      <div class="kpi-card highlight-warn clickable" id="kpi-savings-card" role="button" tabindex="0" title="Ver assinaturas incluídas na economia potencial">
+        <div class="kpi-label-row">
+          <span class="kpi-label" id="kpi-savings-label">Economia Potencial</span>
+          <span class="kpi-hint">Ver lista ›</span>
+        </div>
         <span class="kpi-value" id="kpi-savings-annual">R$ 0,00</span>
         <span class="kpi-sub" id="kpi-savings-monthly">por ano · R$ 0,00/mês</span>
       </div>
@@ -1422,6 +1537,24 @@
       <div class="modal-footer" style="justify-content:space-between;">
         <button type="button" class="btn btn-secondary" id="btn-reset-cats">Restaurar padrão</button>
         <button type="button" class="btn btn-primary" data-close="modal-categories">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Economia Potencial -->
+  <div class="modal-backdrop" id="modal-savings" role="dialog" aria-modal="true" aria-labelledby="modal-savings-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-savings-title">Economia Potencial</h2>
+        <button type="button" class="modal-close" data-close="modal-savings" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="savings-summary" id="savings-summary"></div>
+        <p class="card-sub" id="savings-desc"></p>
+        <div class="savings-list" id="savings-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="modal-savings">Fechar</button>
       </div>
     </div>
   </div>
@@ -2153,6 +2286,86 @@
         openModal('modal-categories');
       }
 
+      function getSavingsSubs() {
+        const list = simMode
+          ? subs.filter((s) => simCutIds.has(s.id))
+          : subs.filter((s) => s.status === 'underused' || s.status === 'cancel');
+        return list
+          .map((s) => ({ ...s, nextDate: getNextRenewalDate(s), annualBRL: getAnnualBRL(s), monthlyBRL: getMonthlyBRL(s) }))
+          .sort((a, b) => b.annualBRL - a.annualBRL);
+      }
+
+      function renderSavingsModal() {
+        const items = getSavingsSubs();
+        const totalAnnual = items.reduce((acc, s) => acc + s.annualBRL, 0);
+        const totalMonthly = totalAnnual / 12;
+
+        $('modal-savings-title').textContent = simMode ? 'Economia Simulada' : 'Economia Potencial';
+        $('savings-desc').textContent = simMode
+          ? 'Assinaturas marcadas para cancelamento no Modo Simulação.'
+          : 'Assinaturas marcadas como "Pouco usada" ou "Cancelar antes de renovar".';
+
+        $('savings-summary').innerHTML = `
+          <div>
+            <strong>${formatBRL(totalAnnual)}/ano</strong>
+            <div><span>${formatBRL(totalMonthly)}/mês</span></div>
+          </div>
+          <span>${items.length} ${items.length === 1 ? 'assinatura' : 'assinaturas'}</span>
+        `;
+
+        const listEl = $('savings-list');
+        if (!items.length) {
+          listEl.innerHTML = `
+            <div class="empty-state" style="padding:24px 14px;">
+              <strong>Nenhuma assinatura nesta lista.</strong><br>
+              ${simMode
+                ? 'Marque assinaturas na tela principal para simular o cancelamento.'
+                : 'Altere o status de uma assinatura para "Pouco usada" ou "Cancelar antes de renovar" para acompanhar a economia potencial.'}
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = items.map((s) => {
+          const catColor = CATEGORIES[s.category] || CATEGORIES['Outros'];
+          const statusBadge = simMode
+            ? '<span class="badge badge-warn">Corte simulado</span>'
+            : s.status === 'cancel'
+              ? '<span class="badge badge-danger">Cancelar antes de renovar</span>'
+              : '<span class="badge badge-warn">Pouco usada</span>';
+
+          return `
+            <div class="savings-item">
+              <div class="savings-item-top">
+                <div class="savings-item-info">
+                  <span class="savings-item-name">${escapeHTML(s.name)}</span>
+                  <div class="badges">
+                    <span class="badge"><span class="cat-dot" style="background:${catColor}"></span>${escapeHTML(s.category || 'Outros')}</span>
+                    ${statusBadge}
+                  </div>
+                </div>
+                <div class="savings-item-price">
+                  <strong>${formatBRL(s.annualBRL)}/ano</strong>
+                  <small>${formatBRL(s.monthlyBRL)}/mês</small>
+                </div>
+              </div>
+              <div class="savings-item-footer">
+                <span>Próxima renovação: <strong>${formatDateBR(s.nextDate)}</strong></span>
+                <div class="sub-actions-group">
+                  ${s.url ? `<a class="mini-btn" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">Gerenciar ↗</a>` : ''}
+                  <button type="button" class="mini-btn" data-savings-edit="${s.id}">Editar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openSavingsModal() {
+        renderSavingsModal();
+        openModal('modal-savings');
+      }
+
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -2409,6 +2622,23 @@
 
       $('btn-open-categories').addEventListener('click', openCategoriesModal);
       $('btn-manage-cats-inline').addEventListener('click', openCategoriesModal);
+
+      $('kpi-savings-card').addEventListener('click', openSavingsModal);
+      $('kpi-savings-card').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSavingsModal();
+        }
+      });
+
+      $('savings-list').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-savings-edit]');
+        if (!editBtn) return;
+        const sub = subs.find((s) => s.id === editBtn.dataset.savingsEdit);
+        if (!sub) return;
+        closeModal('modal-savings');
+        openSubForm(sub);
+      });
 
       $('cat-add-form').addEventListener('submit', (e) => {
         e.preventDefault();
