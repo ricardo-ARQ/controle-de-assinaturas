@@ -86,6 +86,406 @@
       --shadow: var(--neu-out);
     }
 
+    /* Style 1: Clássico (Clean Moderno) */
+    [data-style="classic"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hi: #ffffff;
+      --surface-lo: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --divider: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hi: #4f46e5;
+      --primary-lo: #4338ca;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --neu-out: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --neu-out-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --neu-out-xs: none;
+      --neu-in: none;
+      --neu-in-sm: none;
+      --neu-primary: 0 1px 2px rgba(79, 70, 229, 0.25);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-style="classic"][data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hi: #131c31;
+      --surface-lo: #131c31;
+      --surface-2: #1e293b;
+      --border: #263449;
+      --divider: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hi: #6366f1;
+      --primary-lo: #4f46e5;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-text: #c7d2fe;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+      --neu-out: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --neu-out-sm: 0 1px 4px rgba(0, 0, 0, 0.2);
+      --neu-out-xs: none;
+      --neu-in: none;
+      --neu-in-sm: none;
+      --neu-primary: 0 2px 6px rgba(99, 102, 241, 0.3);
+    }
+
+    [data-style="classic"] .input,
+    [data-style="classic"] .select,
+    [data-style="classic"] .textarea {
+      background: var(--surface);
+      border-radius: 12px;
+    }
+
+    [data-style="classic"] .stacked-bar {
+      height: 12px;
+      padding: 0;
+    }
+
+    [data-style="classic"] .dist-row,
+    [data-style="classic"] .timeline-row {
+      background: var(--surface-2);
+      border-color: transparent;
+    }
+
+    /* Style 3: Tátil / Hardware (Skeuomorphic Industrial) */
+    [data-style="tactile"] {
+      --bg: #e9ecef;
+      --surface: #f2f4f7;
+      --surface-hi: #ffffff;
+      --surface-lo: #e1e5ec;
+      --surface-2: #dfe4ec;
+      --border: #b8c1ce;
+      --divider: #cbd2dc;
+      --text: #2c3440;
+      --muted: #687382;
+      --primary: #2794f0;
+      --primary-hi: #48aaf8;
+      --primary-lo: #187bd4;
+      --primary-hover: #187bd4;
+      --primary-soft: rgba(39, 148, 240, 0.15);
+      --primary-text: #146ec0;
+      --warn-bg: #f6efe0;
+      --warn-border: #d4b982;
+      --warn-text: #855610;
+      --danger: #cf3c4b;
+      --danger-bg: rgba(207, 60, 75, 0.1);
+      --danger-border: rgba(207, 60, 75, 0.38);
+      --success: #158b68;
+      --success-bg: rgba(21, 139, 104, 0.1);
+      --success-border: rgba(21, 139, 104, 0.35);
+      --neu-out: 0 2px 6px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --neu-out-sm: 0 2px 4px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --neu-out-xs: 0 1px 3px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --neu-in: inset 0 2px 5px rgba(15, 23, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85);
+      --neu-in-sm: inset 0 2px 4px rgba(15, 23, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85);
+      --neu-primary: 0 2px 6px rgba(24, 123, 212, 0.36), 0 0 10px rgba(39, 148, 240, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-style="tactile"][data-theme="dark"] {
+      --bg: #1c2026;
+      --surface: #252a32;
+      --surface-hi: #2f3540;
+      --surface-lo: #20242c;
+      --surface-2: #171a20;
+      --border: #404856;
+      --divider: #353c48;
+      --text: #e8edf4;
+      --muted: #939eae;
+      --primary: #33a1ff;
+      --primary-hi: #52b2ff;
+      --primary-lo: #1b82dc;
+      --primary-hover: #52b2ff;
+      --primary-soft: rgba(51, 161, 255, 0.18);
+      --primary-text: #7cc4ff;
+      --warn-bg: #2c261d;
+      --warn-border: #6e5730;
+      --warn-text: #f5c869;
+      --neu-out: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --neu-out-sm: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --neu-out-xs: 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --neu-in: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+      --neu-in-sm: inset 0 2px 4px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+      --neu-primary: 0 2px 8px rgba(27, 130, 220, 0.45), 0 0 12px rgba(51, 161, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    [data-style="tactile"] .kpi-card,
+    [data-style="tactile"] .card,
+    [data-style="tactile"] .sub-card,
+    [data-style="tactile"] .banner {
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+      border-radius: 12px;
+    }
+
+    [data-style="tactile"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+    }
+
+    [data-style="tactile"] .kpi-label {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+
+    [data-style="tactile"] .btn,
+    [data-style="tactile"] .icon-btn,
+    [data-style="tactile"] .mini-btn,
+    [data-style="tactile"] .banner-btn {
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+      border: 1px solid #8f99a8;
+    }
+
+    [data-style="tactile"][data-theme="dark"] .btn,
+    [data-style="tactile"][data-theme="dark"] .icon-btn,
+    [data-style="tactile"][data-theme="dark"] .mini-btn,
+    [data-style="tactile"][data-theme="dark"] .banner-btn {
+      border-color: #4f5868;
+    }
+
+    [data-style="tactile"] .btn-primary {
+      background: linear-gradient(180deg, var(--primary-hi) 0%, var(--primary-lo) 100%);
+      border-color: #1368b8;
+    }
+
+    [data-style="tactile"] .chip {
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+    }
+
+    [data-style="tactile"] .chip.active {
+      background: linear-gradient(180deg, var(--primary-hi) 0%, var(--primary-lo) 100%);
+      border-color: #1368b8;
+    }
+
+    [data-style="tactile"] .input,
+    [data-style="tactile"] .select,
+    [data-style="tactile"] .textarea {
+      border-radius: 8px;
+      background: var(--surface-hi);
+      border-color: #aeb7c4;
+    }
+
+    [data-style="tactile"][data-theme="dark"] .input,
+    [data-style="tactile"][data-theme="dark"] .select,
+    [data-style="tactile"][data-theme="dark"] .textarea {
+      background: var(--surface-2);
+      border-color: #3f4756;
+    }
+
+    [data-style="tactile"] .slider {
+      background: linear-gradient(180deg, #3f444c 0%, #565c66 100%);
+      border-color: #2f333a;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-style="tactile"] .slider::before {
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #d9dfe8 100%);
+      border: 1px solid #8a94a3;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), inset 0 1px 0 #ffffff;
+    }
+
+    [data-style="tactile"] .switch input:checked + .slider {
+      background: linear-gradient(180deg, #1d86e2 0%, #3aa3f8 100%);
+      border-color: #1266b3;
+      box-shadow: inset 0 2px 4px rgba(0, 48, 104, 0.38), 0 0 8px rgba(39, 148, 240, 0.42);
+    }
+
+    /* Style Picker Modal Cards */
+    .style-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .style-option {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--neu-out-xs);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .style-option:hover {
+      transform: translateY(-1px);
+    }
+
+    .style-option.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .style-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .style-opt-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .style-opt-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .style-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .style-preview.p-classic {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .style-preview.p-soft {
+      background: #ebeef5;
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.45), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .style-preview.p-tactile {
+      background: #e9ecef;
+      border: 1px solid #b8c1ce;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+
+    .pv-btn-pri {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 6px 12px;
+    }
+
+    .p-classic .pv-btn-pri {
+      background: #4f46e5;
+      border-radius: 8px;
+    }
+
+    .p-soft .pv-btn-pri {
+      background: linear-gradient(145deg, #80a8ff, #5a89f5);
+      border-radius: 11px;
+      box-shadow: 4px 4px 8px rgba(90, 137, 245, 0.35), -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+
+    .p-tactile .pv-btn-pri {
+      background: linear-gradient(180deg, #48aaf8, #187bd4);
+      border: 1px solid #1368b8;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(24, 123, 212, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .pv-btn-sec {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+    }
+
+    .p-classic .pv-btn-sec {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .p-soft .pv-btn-sec {
+      background: linear-gradient(145deg, #f4f6fb, #e4e8f1);
+      color: #3d485b;
+      border-radius: 11px;
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5), -4px -4px 8px rgba(255, 255, 255, 0.92);
+    }
+
+    .p-tactile .pv-btn-sec {
+      background: linear-gradient(180deg, #ffffff, #e1e5ec);
+      color: #2c3440;
+      border: 1px solid #8f99a8;
+      border-radius: 6px;
+      box-shadow: 0 2px 3px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+    }
+
+    .pv-toggle {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pv-toggle::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      top: 3px;
+      right: 3px;
+      background: #fff;
+    }
+
+    .p-classic .pv-toggle {
+      background: #4f46e5;
+    }
+
+    .p-soft .pv-toggle {
+      background: linear-gradient(145deg, #86afff, #6a98ff);
+      box-shadow: inset 2px 2px 5px rgba(55, 96, 195, 0.35), inset -2px -2px 4px rgba(190, 215, 255, 0.55);
+    }
+
+    .p-soft .pv-toggle::after {
+      box-shadow: 2px 2px 4px rgba(110, 125, 155, 0.45);
+    }
+
+    .p-tactile .pv-toggle {
+      background: linear-gradient(180deg, #1d86e2, #3aa3f8);
+      border: 1px solid #1266b3;
+      box-shadow: inset 0 1px 3px rgba(0, 48, 104, 0.38), 0 0 8px rgba(39, 148, 240, 0.45);
+    }
+
+    .p-tactile .pv-toggle::after {
+      top: 2px;
+      right: 2px;
+      background: linear-gradient(180deg, #ffffff, #d9dfe8);
+      border: 1px solid #8a94a3;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -1406,6 +1806,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-style" title="Escolher estilo visual">Estilo</button>
         <button type="button" class="icon-btn" id="btn-open-categories" title="Gerenciar categorias">Categorias</button>
         <button type="button" class="icon-btn" id="btn-open-rates" title="Configurar câmbio">Câmbio</button>
         <button type="button" class="icon-btn" id="btn-open-backup" title="Backup JSON e CSV">Backup</button>
@@ -1676,6 +2077,68 @@
     </div>
   </div>
 
+  <!-- Modal: Estilo Visual -->
+  <div class="modal-backdrop" id="modal-style" role="dialog" aria-modal="true" aria-labelledby="modal-style-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-style-title">Escolher Estilo Visual</h2>
+        <button type="button" class="modal-close" data-close="modal-style" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-sub">Escolha a aparência que mais combina com você. Todos os estilos funcionam no modo Claro e Escuro.</p>
+        <div class="style-grid" id="style-grid">
+          <button type="button" class="style-option" data-pick-style="classic">
+            <div class="style-opt-head">
+              <span class="style-opt-title">1. Clássico Moderno</span>
+              <span class="badge" data-style-badge="classic" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Visual original limpo, plano, contraste alto e foco direto nos dados.</span>
+            <div class="style-preview p-classic">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Primary</span>
+                <span class="pv-btn-sec">Secondary</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="style-option" data-pick-style="soft">
+            <div class="style-opt-head">
+              <span class="style-opt-title">2. Soft UI (Neumorfismo)</span>
+              <span class="badge" data-style-badge="soft" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Superfície gelo suave, sombras duplas em relevo e acento azul periwinkle.</span>
+            <div class="style-preview p-soft">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Primary</span>
+                <span class="pv-btn-sec">Secondary</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="style-option" data-pick-style="tactile">
+            <div class="style-opt-head">
+              <span class="style-opt-title">3. Tátil (Hardware)</span>
+              <span class="badge" data-style-badge="tactile" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Painéis chanfrados, botões metálicos de precisão e interruptores com brilho LED azul.</span>
+            <div class="style-preview p-tactile">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Primary</span>
+                <span class="pv-btn-sec">Secondary</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="modal-style">Concluir</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Economia Potencial -->
   <div class="modal-backdrop" id="modal-savings" role="dialog" aria-modal="true" aria-labelledby="modal-savings-title">
     <div class="modal">
@@ -1726,7 +2189,14 @@
       const STORAGE_KEY = 'controle_assinaturas_v3';
       const RATES_KEY = 'controle_assinaturas_rates_v3';
       const THEME_KEY = 'controle_assinaturas_theme_v3';
+      const STYLE_KEY = 'controle_assinaturas_style_v3';
       const CATEGORIES_KEY = 'controle_assinaturas_categories_v3';
+
+      const STYLE_NAMES = {
+        classic: 'Clássico Moderno',
+        soft: 'Soft UI (Neumorfismo)',
+        tactile: 'Tátil (Hardware)'
+      };
 
       const DEFAULT_CATEGORIES = [
         { name: 'Streaming', color: '#e11d48' },
@@ -1939,12 +2409,39 @@
         } catch (_) {}
       }
 
+      function updateMetaThemeColor() {
+        const meta = $('meta-theme-color');
+        if (!meta) return;
+        const theme = document.documentElement.getAttribute('data-theme') || 'light';
+        const style = document.documentElement.getAttribute('data-style') || 'soft';
+        const map = {
+          classic: { light: '#f8fafc', dark: '#0b1120' },
+          soft: { light: '#ebeef5', dark: '#1e2433' },
+          tactile: { light: '#e9ecef', dark: '#1c2026' }
+        };
+        meta.setAttribute('content', (map[style] && map[style][theme]) || '#ebeef5');
+      }
+
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
-        const meta = $('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1e2433' : '#ebeef5');
+        updateMetaThemeColor();
         $('btn-theme').textContent = theme === 'dark' ? 'Claro' : 'Escuro';
         try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+
+      function applyStyle(style, silent) {
+        const valid = STYLE_NAMES[style] ? style : 'soft';
+        document.documentElement.setAttribute('data-style', valid);
+        updateMetaThemeColor();
+        document.querySelectorAll('[data-pick-style]').forEach((el) => {
+          const isCur = el.dataset.pickStyle === valid;
+          el.classList.toggle('active', isCur);
+        });
+        document.querySelectorAll('[data-style-badge]').forEach((el) => {
+          el.style.display = el.dataset.styleBadge === valid ? 'inline-flex' : 'none';
+        });
+        try { localStorage.setItem(STYLE_KEY, valid); } catch (_) {}
+        if (!silent) showToast(`Estilo "${STYLE_NAMES[valid]}" aplicado!`);
       }
 
       function initTheme() {
@@ -1954,6 +2451,10 @@
           saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         applyTheme(saved);
+
+        let savedStyle = 'soft';
+        try { savedStyle = localStorage.getItem(STYLE_KEY) || 'soft'; } catch (_) {}
+        applyStyle(savedStyle, true);
       }
 
       function toBRL(amount, currency) {
@@ -2753,6 +3254,13 @@
           render();
           showToast('Cotações atualizadas!');
         }
+      });
+
+      $('btn-open-style').addEventListener('click', () => openModal('modal-style'));
+      $('style-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-style]');
+        if (!btn) return;
+        applyStyle(btn.dataset.pickStyle, false);
       });
 
       $('btn-open-categories').addEventListener('click', openCategoriesModal);
