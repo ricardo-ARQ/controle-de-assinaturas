@@ -571,7 +571,222 @@
       border: 1px solid #000000;
     }
 
-    /* Style 6: LCD Retrô (Casio / Digital Hi-Fi Console) */
+    /* Style 6: Windows XP (Luna Blue / Dark: Royale Noir) */
+    [data-style="winxp"] {
+      --bg: linear-gradient(180deg, #3b77bc 0%, #5b97d6 62%, #7bb0e3 100%);
+      --surface: #ece9d8;
+      --surface-hi: #f8f7f1;
+      --surface-lo: #e4e0cd;
+      --surface-2: #ffffff;
+      --border: #7f9db9;
+      --divider: #c9c3ae;
+      --text: #1c2430;
+      --muted: #566070;
+      --primary: #2d8a27;
+      --primary-hi: #5bc24d;
+      --primary-lo: #247a1f;
+      --primary-hover: #359e2e;
+      --primary-soft: rgba(0, 84, 227, 0.14);
+      --primary-text: #0046c7;
+      --warn-bg: #fff8d6;
+      --warn-border: #d9a738;
+      --warn-text: #7c4f08;
+      --danger: #c92a1d;
+      --danger-bg: #fde8e6;
+      --danger-border: #e5938c;
+      --success: #1f7a1f;
+      --success-bg: #e3f6e3;
+      --success-border: #7ec47e;
+      --neu-out: 0 3px 10px rgba(0, 35, 95, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --neu-out-sm: 0 1px 3px rgba(0, 35, 95, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --neu-out-xs: 0 1px 2px rgba(0, 35, 95, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --neu-in: inset 0 1px 3px rgba(0, 40, 90, 0.2);
+      --neu-in-sm: inset 0 1px 2px rgba(0, 40, 90, 0.18);
+      --neu-primary: 0 2px 5px rgba(18, 84, 14, 0.35), inset 0 1px 0 rgba(200, 255, 190, 0.7);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    [data-style="winxp"][data-theme="dark"] {
+      --bg: linear-gradient(180deg, #1b1e24 0%, #242933 100%);
+      --surface: #2c3038;
+      --surface-hi: #343942;
+      --surface-lo: #24282f;
+      --surface-2: #1c1f25;
+      --border: #4a515e;
+      --divider: #3e4450;
+      --text: #eef1f6;
+      --muted: #a1a9b8;
+      --primary: #e06d1f;
+      --primary-hi: #f0863a;
+      --primary-lo: #c45710;
+      --primary-hover: #f0863a;
+      --primary-soft: rgba(224, 109, 31, 0.2);
+      --primary-text: #f59c5b;
+      --warn-bg: #3b3019;
+      --warn-border: #8a6928;
+      --warn-text: #f7ce6e;
+      --neu-out: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --neu-out-sm: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --neu-out-xs: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --neu-primary: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 210, 175, 0.4);
+    }
+
+    [data-style="winxp"] html,
+    [data-style="winxp"] body {
+      min-height: 100vh;
+      background: var(--bg);
+      background-attachment: fixed;
+      font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+    }
+
+    [data-style="winxp"] .app-header {
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 9%, #0050ee 45%, #0066ff 88%, #003dd7 100%);
+      color: #ffffff;
+      padding: 10px 14px;
+      border: 1px solid #003c9d;
+      border-radius: 10px 10px 5px 5px;
+      box-shadow: 0 3px 10px rgba(0, 30, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    [data-style="winxp"][data-theme="dark"] .app-header {
+      background: linear-gradient(180deg, #4a4f59 0%, #2a2e36 48%, #1d2026 52%, #2d323b 100%);
+      border-color: #111317;
+    }
+
+    [data-style="winxp"] .brand h1 {
+      color: #ffffff;
+      text-shadow: 1px 1px 2px rgba(0, 20, 70, 0.65);
+    }
+
+    [data-style="winxp"] .brand p {
+      color: #d9ecff;
+    }
+
+    [data-style="winxp"] .brand-icon {
+      background: linear-gradient(180deg, #5bc24d 0%, #37992d 55%, #23741c 100%);
+      border: 1px solid #175412;
+      border-radius: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-style="winxp"][data-theme="dark"] .brand-icon {
+      background: linear-gradient(180deg, #f0863a 0%, #c45710 100%);
+      border-color: #7d3406;
+    }
+
+    [data-style="winxp"] .kpi-card,
+    [data-style="winxp"] .card,
+    [data-style="winxp"] .sub-card,
+    [data-style="winxp"] .banner {
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+      border: 1px solid #0054e3;
+      border-radius: 8px;
+    }
+
+    [data-style="winxp"][data-theme="dark"] .kpi-card,
+    [data-style="winxp"][data-theme="dark"] .card,
+    [data-style="winxp"][data-theme="dark"] .sub-card,
+    [data-style="winxp"][data-theme="dark"] .banner {
+      border-color: #4a515e;
+    }
+
+    [data-style="winxp"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    [data-style="winxp"] .btn,
+    [data-style="winxp"] .icon-btn,
+    [data-style="winxp"] .mini-btn,
+    [data-style="winxp"] .banner-btn,
+    [data-style="winxp"] .chip {
+      background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #dcd6be 100%);
+      color: #1c2430;
+      border: 1px solid #003c74;
+      border-radius: 5px;
+    }
+
+    [data-style="winxp"][data-theme="dark"] .btn,
+    [data-style="winxp"][data-theme="dark"] .icon-btn,
+    [data-style="winxp"][data-theme="dark"] .mini-btn,
+    [data-style="winxp"][data-theme="dark"] .banner-btn,
+    [data-style="winxp"][data-theme="dark"] .chip {
+      background: linear-gradient(180deg, #3e444f 0%, #2b3038 100%);
+      color: #eef1f6;
+      border-color: #5a6270;
+    }
+
+    [data-style="winxp"] .btn:hover,
+    [data-style="winxp"] .icon-btn:hover,
+    [data-style="winxp"] .mini-btn:hover {
+      box-shadow: inset 0 0 0 1.5px #f5a623, var(--neu-out-xs);
+    }
+
+    [data-style="winxp"] .btn-primary {
+      background: linear-gradient(180deg, #5cc24e 0%, #37992d 52%, #247a1f 100%);
+      color: #ffffff;
+      border-color: #1a5c14;
+      text-shadow: 0 1px 1px rgba(0, 40, 0, 0.45);
+    }
+
+    [data-style="winxp"][data-theme="dark"] .btn-primary {
+      background: linear-gradient(180deg, #f0863a 0%, #c45710 100%);
+      border-color: #8c3a06;
+    }
+
+    [data-style="winxp"] .chip.active {
+      background: linear-gradient(180deg, #2b86f7 0%, #0054e3 100%);
+      color: #ffffff;
+      border-color: #003c9d;
+    }
+
+    [data-style="winxp"][data-theme="dark"] .chip.active {
+      background: linear-gradient(180deg, #f0863a 0%, #c45710 100%);
+      border-color: #8c3a06;
+    }
+
+    [data-style="winxp"] .input,
+    [data-style="winxp"] .select,
+    [data-style="winxp"] .textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    [data-style="winxp"] .modal {
+      background: var(--surface);
+      border: 2px solid #0054e3;
+      border-radius: 10px 10px 6px 6px;
+    }
+
+    [data-style="winxp"][data-theme="dark"] .modal {
+      border-color: #4a515e;
+    }
+
+    [data-style="winxp"] .modal-header {
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 10%, #0050ee 50%, #003dd7 100%);
+      color: #ffffff;
+    }
+
+    [data-style="winxp"][data-theme="dark"] .modal-header {
+      background: linear-gradient(180deg, #4a4f59 0%, #252930 100%);
+    }
+
+    [data-style="winxp"] .modal-close {
+      background: linear-gradient(180deg, #f27c68 0%, #d93a24 55%, #b52210 100%);
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 5px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    [data-style="winxp"] .switch input:checked + .slider {
+      background: linear-gradient(180deg, #5cc24e 0%, #2b8323 100%);
+    }
+
+    /* Style 7: LCD Retrô (Casio / Digital Hi-Fi Console) */
     [data-style="retro"] {
       --bg: #17191d;
       --surface: #c8d1cd;
@@ -1017,6 +1232,31 @@
       top: 2px;
       right: 2px;
       background: #000080;
+    }
+
+    .style-preview.p-winxp {
+      background: linear-gradient(180deg, #3b77bc 0%, #7bb0e3 100%);
+      border: 1.5px solid #003c9d;
+      border-radius: 8px;
+    }
+
+    .p-winxp .pv-btn-pri {
+      background: linear-gradient(180deg, #5cc24e 0%, #247a1f 100%);
+      border: 1px solid #1a5c14;
+      border-radius: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .p-winxp .pv-btn-sec {
+      background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+      color: #1c2430;
+      border: 1px solid #003c74;
+      border-radius: 5px;
+    }
+
+    .p-winxp .pv-toggle {
+      background: linear-gradient(180deg, #0997ff 0%, #0050ee 100%);
+      border: 1px solid #003c9d;
     }
 
     .style-preview.p-retro {
@@ -2721,9 +2961,24 @@
             </div>
           </button>
 
+          <button type="button" class="style-option" data-pick-style="winxp">
+            <div class="style-opt-head">
+              <span class="style-opt-title">6. Windows XP (Luna)</span>
+              <span class="badge" data-style-badge="winxp" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Barra azul brilhante Luna, botão Iniciar verde, janelas bege-creme (e modo Royale Noir no Escuro).</span>
+            <div class="style-preview p-winxp">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Iniciar</span>
+                <span class="pv-btn-sec">Opções</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
           <button type="button" class="style-option" data-pick-style="retro">
             <div class="style-opt-head">
-              <span class="style-opt-title">6. Retrô LCD Digital</span>
+              <span class="style-opt-title">7. Retrô LCD Digital</span>
               <span class="badge" data-style-badge="retro" style="display:none;">Ativo</span>
             </div>
             <span class="style-opt-desc">Estilo console/relógio digital: moldura escura, telas LCD monocromáticas (e luz noturna no modo Escuro).</span>
@@ -2799,6 +3054,7 @@
         tactile: 'Tátil (Hardware)',
         vintage: 'Âmbar & Creme Vintage',
         win31: 'Windows 3.1',
+        winxp: 'Windows XP (Luna)',
         retro: 'Retrô LCD Digital'
       };
 
@@ -3024,6 +3280,7 @@
           tactile: { light: '#e9ecef', dark: '#1c2026' },
           vintage: { light: '#c9beb2', dark: '#26211d' },
           win31: { light: '#008080', dark: '#103838' },
+          winxp: { light: '#0054e3', dark: '#1b1e24' },
           retro: { light: '#17191d', dark: '#0e1013' }
         };
         meta.setAttribute('content', (map[style] && map[style][theme]) || '#ebeef5');
