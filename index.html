@@ -1573,6 +1573,124 @@
       background: #111111;
     }
 
+    /* Custom Accent Picker inside Style Modal */
+    .accent-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .accent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .accent-head strong {
+      font-size: 0.86rem;
+    }
+
+    .accent-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .accent-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .accent-color-input {
+      width: 30px;
+      height: 30px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    /* Ensure custom accent overrides style-specific primary rules cleanly */
+    [data-custom-accent="true"] .btn-primary,
+    [data-custom-accent="true"] .chip.active,
+    [data-custom-accent="true"] .brand-icon,
+    [data-custom-accent="true"] .timeline-date.soon {
+      background: linear-gradient(145deg, var(--primary-hi), var(--primary-lo)) !important;
+      border-color: var(--primary-lo) !important;
+      color: var(--primary-on, #ffffff) !important;
+    }
+
+    [data-custom-accent="true"][data-style="flat"] .btn-primary,
+    [data-custom-accent="true"][data-style="flat"] .chip.active,
+    [data-custom-accent="true"][data-style="flat"] .brand-icon,
+    [data-custom-accent="true"][data-style="minimal"] .btn-primary,
+    [data-custom-accent="true"][data-style="minimal"] .chip.active,
+    [data-custom-accent="true"][data-style="minimal"] .brand-icon {
+      background: var(--primary) !important;
+    }
+
+    [data-custom-accent="true"] .switch input:checked + .slider {
+      background: linear-gradient(145deg, var(--primary-hi), var(--primary-lo)) !important;
+      border-color: var(--primary-lo) !important;
+    }
+
+    [data-custom-accent="true"][data-style="win31"] .app-header,
+    [data-custom-accent="true"][data-style="win31"] .modal-header {
+      background: var(--primary) !important;
+      color: var(--primary-on, #ffffff) !important;
+    }
+
+    [data-custom-accent="true"][data-style="winxp"] .app-header,
+    [data-custom-accent="true"][data-style="winxp"] .modal-header {
+      background: linear-gradient(180deg, var(--primary-hi) 0%, var(--primary) 50%, var(--primary-lo) 100%) !important;
+      border-color: var(--primary-lo) !important;
+      color: var(--primary-on, #ffffff) !important;
+    }
+
+    [data-custom-accent="true"][data-style="winxp"] .kpi-card,
+    [data-custom-accent="true"][data-style="winxp"] .card,
+    [data-custom-accent="true"][data-style="winxp"] .sub-card,
+    [data-custom-accent="true"][data-style="winxp"] .modal {
+      border-color: var(--primary) !important;
+    }
+
+    [data-custom-accent="true"][data-style="retro"] .brand-icon {
+      border-color: var(--primary) !important;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -3184,6 +3302,26 @@
         <button type="button" class="modal-close" data-close="modal-style" aria-label="Fechar">×</button>
       </div>
       <div class="modal-body">
+        <div class="accent-box">
+          <div class="accent-head">
+            <strong>Cor de destaque</strong>
+            <button type="button" class="mini-btn" id="btn-reset-accent">Padrão do estilo</button>
+          </div>
+          <div class="accent-swatches" id="accent-swatches">
+            <button type="button" class="swatch-btn" data-accent="#3b82f6" style="background:#3b82f6" title="Azul"></button>
+            <button type="button" class="swatch-btn" data-accent="#4f46e5" style="background:#4f46e5" title="Índigo"></button>
+            <button type="button" class="swatch-btn" data-accent="#8b5cf6" style="background:#8b5cf6" title="Roxo"></button>
+            <button type="button" class="swatch-btn" data-accent="#ec4899" style="background:#ec4899" title="Rosa"></button>
+            <button type="button" class="swatch-btn" data-accent="#ef4444" style="background:#ef4444" title="Vermelho"></button>
+            <button type="button" class="swatch-btn" data-accent="#f97316" style="background:#f97316" title="Laranja"></button>
+            <button type="button" class="swatch-btn" data-accent="#10b981" style="background:#10b981" title="Verde"></button>
+            <button type="button" class="swatch-btn" data-accent="#0d9488" style="background:#0d9488" title="Teal"></button>
+            <label class="accent-custom-wrap" title="Escolher qualquer cor">
+              <input type="color" class="accent-color-input" id="accent-color-input" value="#4f46e5">
+              Livre
+            </label>
+          </div>
+        </div>
         <p class="card-sub">Escolha a aparência que mais combina com você. Todos os estilos funcionam no modo Claro e Escuro.</p>
         <div class="style-grid" id="style-grid">
           <button type="button" class="style-option" data-pick-style="classic">
@@ -3376,6 +3514,7 @@
       const RATES_KEY = 'controle_assinaturas_rates_v3';
       const THEME_KEY = 'controle_assinaturas_theme_v3';
       const STYLE_KEY = 'controle_assinaturas_style_v3';
+      const ACCENT_KEY = 'controle_assinaturas_accent_v3';
       const CATEGORIES_KEY = 'controle_assinaturas_categories_v3';
 
       const STYLE_NAMES = {
@@ -3620,11 +3759,71 @@
         meta.setAttribute('content', (map[style] && map[style][theme]) || '#ebeef5');
       }
 
+      function hexToRgb(hex) {
+        const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || '').trim());
+        if (!m) return null;
+        return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+      }
+
+      function adjustHex(hex, factor) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return hex;
+        const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+        const r = clamp(factor > 0 ? rgb.r + (255 - rgb.r) * factor : rgb.r * (1 + factor));
+        const g = clamp(factor > 0 ? rgb.g + (255 - rgb.g) * factor : rgb.g * (1 + factor));
+        const b = clamp(factor > 0 ? rgb.b + (255 - rgb.b) * factor : rgb.b * (1 + factor));
+        return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+      }
+
+      function applyAccent(hex, silent) {
+        const root = document.documentElement;
+        const props = ['--primary', '--primary-hi', '--primary-lo', '--primary-hover', '--primary-soft', '--primary-text', '--primary-on', '--neu-primary'];
+        const normalized = String(hex || '').trim().toLowerCase();
+        const rgb = hexToRgb(normalized);
+
+        if (!rgb) {
+          props.forEach((p) => root.style.removeProperty(p));
+          root.removeAttribute('data-custom-accent');
+          document.querySelectorAll('[data-accent]').forEach((b) => b.classList.remove('active'));
+          try { localStorage.removeItem(ACCENT_KEY); } catch (_) {}
+          if (!silent) showToast('Cor padrão do estilo restaurada.');
+          return;
+        }
+
+        const hi = adjustHex(normalized, 0.16);
+        const lo = adjustHex(normalized, -0.16);
+        const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+        const onColor = luminance > 0.68 ? '#0f172a' : '#ffffff';
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const textTint = isDark ? adjustHex(normalized, 0.35) : adjustHex(normalized, -0.18);
+
+        root.setAttribute('data-custom-accent', 'true');
+        root.style.setProperty('--primary', normalized);
+        root.style.setProperty('--primary-hi', hi);
+        root.style.setProperty('--primary-lo', lo);
+        root.style.setProperty('--primary-hover', lo);
+        root.style.setProperty('--primary-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`);
+        root.style.setProperty('--primary-text', textTint);
+        root.style.setProperty('--primary-on', onColor);
+        root.style.setProperty('--neu-primary', `6px 6px 14px rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.35)`);
+
+        const picker = $('accent-color-input');
+        if (picker) picker.value = normalized;
+        document.querySelectorAll('[data-accent]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.accent.toLowerCase() === normalized);
+        });
+        try { localStorage.setItem(ACCENT_KEY, normalized); } catch (_) {}
+        if (!silent) showToast('Cor de destaque atualizada!');
+      }
+
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         updateMetaThemeColor();
         $('btn-theme').textContent = theme === 'dark' ? 'Claro' : 'Escuro';
         try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        let savedAccent = '';
+        try { savedAccent = localStorage.getItem(ACCENT_KEY) || ''; } catch (_) {}
+        if (savedAccent) applyAccent(savedAccent, true);
       }
 
       function applyStyle(style, silent) {
@@ -3653,6 +3852,10 @@
         let savedStyle = 'soft';
         try { savedStyle = localStorage.getItem(STYLE_KEY) || 'soft'; } catch (_) {}
         applyStyle(savedStyle, true);
+
+        let savedAccent = '';
+        try { savedAccent = localStorage.getItem(ACCENT_KEY) || ''; } catch (_) {}
+        if (savedAccent) applyAccent(savedAccent, true);
       }
 
       function toBRL(amount, currency) {
@@ -4460,6 +4663,22 @@
         if (!btn) return;
         applyStyle(btn.dataset.pickStyle, false);
       });
+
+      $('accent-swatches').addEventListener('click', (e) => {
+        const swatch = e.target.closest('[data-accent]');
+        if (!swatch) return;
+        applyAccent(swatch.dataset.accent, false);
+      });
+
+      $('accent-color-input').addEventListener('input', (e) => {
+        applyAccent(e.target.value, true);
+      });
+
+      $('accent-color-input').addEventListener('change', (e) => {
+        applyAccent(e.target.value, false);
+      });
+
+      $('btn-reset-accent').addEventListener('click', () => applyAccent('', false));
 
       $('btn-open-categories').addEventListener('click', openCategoriesModal);
       $('btn-manage-cats-inline').addEventListener('click', openCategoriesModal);
