@@ -313,6 +313,472 @@
       box-shadow: inset 0 2px 4px rgba(0, 48, 104, 0.38), 0 0 8px rgba(39, 148, 240, 0.42);
     }
 
+    /* Style 4: Âmbar & Creme Vintage */
+    [data-style="vintage"] {
+      --bg: #c9beb2;
+      --surface: #ece5d5;
+      --surface-hi: #f6f1e4;
+      --surface-lo: #ded4c1;
+      --surface-2: #8a7d70;
+      --border: #9a8d7e;
+      --divider: rgba(110, 96, 82, 0.32);
+      --text: #463c33;
+      --muted: #6f6256;
+      --primary: #e27d32;
+      --primary-hi: #ee9248;
+      --primary-lo: #c9661f;
+      --primary-hover: #c9661f;
+      --primary-soft: rgba(226, 125, 50, 0.2);
+      --primary-text: #b85612;
+      --warn-bg: #f3e4c6;
+      --warn-border: #cfa45c;
+      --warn-text: #8a500f;
+      --danger: #a53434;
+      --danger-bg: rgba(165, 52, 52, 0.14);
+      --danger-border: rgba(165, 52, 52, 0.4);
+      --success: #2f9646;
+      --success-bg: rgba(47, 150, 70, 0.14);
+      --success-border: rgba(47, 150, 70, 0.4);
+      --neu-out: 0 3px 8px rgba(58, 46, 35, 0.24), inset 0 1px 0 rgba(255, 252, 245, 0.92);
+      --neu-out-sm: 0 2px 5px rgba(58, 46, 35, 0.26), inset 0 1px 0 rgba(255, 252, 245, 0.92);
+      --neu-out-xs: 0 1px 3px rgba(58, 46, 35, 0.24), inset 0 1px 0 rgba(255, 252, 245, 0.9);
+      --neu-in: inset 0 2px 6px rgba(45, 36, 28, 0.36), 0 1px 0 rgba(255, 250, 240, 0.55);
+      --neu-in-sm: inset 0 2px 4px rgba(45, 36, 28, 0.34), 0 1px 0 rgba(255, 250, 240, 0.5);
+      --neu-primary: 0 2px 6px rgba(130, 60, 12, 0.35), inset 0 1px 0 rgba(255, 220, 185, 0.65);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-style="vintage"][data-theme="dark"] {
+      --bg: #26211d;
+      --surface: #342d27;
+      --surface-hi: #3f3730;
+      --surface-lo: #2b2520;
+      --surface-2: #1d1916;
+      --border: #55493e;
+      --divider: rgba(255, 236, 210, 0.12);
+      --text: #f1e8da;
+      --muted: #b0a291;
+      --primary: #e88438;
+      --primary-hi: #f29a54;
+      --primary-lo: #c96820;
+      --primary-text: #f6aa6b;
+      --warn-bg: #3b2f1f;
+      --warn-border: #8a6635;
+      --warn-text: #f3c677;
+      --neu-out: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.1);
+      --neu-out-sm: 0 2px 6px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 240, 220, 0.1);
+      --neu-out-xs: 0 1px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.08);
+      --neu-in: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 240, 220, 0.07);
+      --neu-in-sm: inset 0 2px 4px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 240, 220, 0.07);
+    }
+
+    [data-style="vintage"] .kpi-card,
+    [data-style="vintage"] .card,
+    [data-style="vintage"] .sub-card,
+    [data-style="vintage"] .banner {
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+    }
+
+    [data-style="vintage"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+    }
+
+    [data-style="vintage"] .input,
+    [data-style="vintage"] .select,
+    [data-style="vintage"] .textarea {
+      background: #f8f4ea;
+      color: #463c33;
+      border-color: #8f8173;
+    }
+
+    [data-style="vintage"][data-theme="dark"] .input,
+    [data-style="vintage"][data-theme="dark"] .select,
+    [data-style="vintage"][data-theme="dark"] .textarea {
+      background: #1d1916;
+      color: #f1e8da;
+      border-color: #55493e;
+    }
+
+    [data-style="vintage"] .seg-toggle,
+    [data-style="vintage"] .stacked-bar,
+    [data-style="vintage"] .sub-notes,
+    [data-style="vintage"] .timeline-date {
+      background: #877a6d;
+      color: #f6f1e4;
+      border-color: #6d6155;
+    }
+
+    [data-style="vintage"] .seg-btn {
+      color: #f3ece0;
+    }
+
+    [data-style="vintage"] .seg-btn.active {
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+      color: #463c33;
+    }
+
+    [data-style="vintage"][data-theme="dark"] .seg-btn.active {
+      color: #f1e8da;
+    }
+
+    [data-style="vintage"] .slider {
+      background: #877a6d;
+      border-color: #6c6054;
+      box-shadow: inset 0 2px 5px rgba(35, 28, 20, 0.45);
+    }
+
+    [data-style="vintage"] .slider::before {
+      background: linear-gradient(180deg, #faf6ec 0%, #dcd2be 100%);
+      border: 1px solid #968878;
+      box-shadow: 0 2px 4px rgba(40, 32, 24, 0.45);
+    }
+
+    [data-style="vintage"] .switch input:checked + .slider {
+      background: linear-gradient(180deg, #ea8a3e 0%, #cc6820 100%);
+      border-color: #a65214;
+      box-shadow: inset 0 2px 4px rgba(100, 40, 5, 0.35);
+    }
+
+    /* Style 5: Windows 3.1 Classic */
+    [data-style="win31"] {
+      --bg: #008080;
+      --surface: #c0c0c0;
+      --surface-hi: #c0c0c0;
+      --surface-lo: #c0c0c0;
+      --surface-2: #dfdfdf;
+      --border: #000000;
+      --divider: #808080;
+      --text: #000000;
+      --muted: #383838;
+      --primary: #000080;
+      --primary-hi: #000080;
+      --primary-lo: #000080;
+      --primary-hover: #0000a8;
+      --primary-soft: #d4d8f0;
+      --primary-text: #000080;
+      --warn-bg: #ffffcc;
+      --warn-border: #000000;
+      --warn-text: #000000;
+      --danger: #b00000;
+      --danger-bg: #ffd8d8;
+      --danger-border: #800000;
+      --success: #006600;
+      --success-bg: #d4f4d4;
+      --success-border: #006600;
+      --neu-out: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 2px 2px 0 #000000;
+      --neu-out-sm: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080;
+      --neu-out-xs: inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #808080;
+      --neu-in: inset 2px 2px 0 #808080, inset -2px -2px 0 #ffffff;
+      --neu-in-sm: inset 1.5px 1.5px 0 #808080, inset -1.5px -1.5px 0 #ffffff;
+      --neu-primary: inset 2px 2px 0 #5050c0, inset -2px -2px 0 #000040;
+      --radius: 0px;
+      --radius-sm: 0px;
+    }
+
+    [data-style="win31"][data-theme="dark"] {
+      --bg: #103838;
+      --surface: #2d3136;
+      --surface-hi: #2d3136;
+      --surface-lo: #2d3136;
+      --surface-2: #1f2327;
+      --border: #000000;
+      --divider: #555c66;
+      --text: #f0f0f0;
+      --muted: #b8c0c8;
+      --primary: #1a3ca8;
+      --primary-hi: #1a3ca8;
+      --primary-lo: #1a3ca8;
+      --primary-text: #a5c0ff;
+      --warn-bg: #3d3818;
+      --warn-border: #000000;
+      --warn-text: #fff2a6;
+      --neu-out: inset 2px 2px 0 #565e68, inset -2px -2px 0 #14171a, 2px 2px 0 #000000;
+      --neu-out-sm: inset 2px 2px 0 #565e68, inset -2px -2px 0 #14171a;
+      --neu-out-xs: inset 1.5px 1.5px 0 #565e68, inset -1.5px -1.5px 0 #14171a;
+      --neu-in: inset 2px 2px 0 #14171a, inset -2px -2px 0 #565e68;
+      --neu-in-sm: inset 1.5px 1.5px 0 #14171a, inset -1.5px -1.5px 0 #565e68;
+      --neu-primary: inset 2px 2px 0 #4d70e0, inset -2px -2px 0 #0a1b52;
+    }
+
+    [data-style="win31"] .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 12px;
+      border: 2px solid #000000;
+      box-shadow: inset 1px 1px 0 #6666cc, 2px 2px 0 #000000;
+    }
+
+    [data-style="win31"] .brand p {
+      color: #d0d8ff;
+    }
+
+    [data-style="win31"] .brand-icon {
+      border-radius: 0;
+      background: var(--surface);
+      color: #000000;
+      border: 1px solid #000000;
+      box-shadow: var(--neu-out-xs);
+    }
+
+    [data-style="win31"] .btn,
+    [data-style="win31"] .icon-btn,
+    [data-style="win31"] .mini-btn,
+    [data-style="win31"] .banner-btn,
+    [data-style="win31"] .chip,
+    [data-style="win31"] .input,
+    [data-style="win31"] .select,
+    [data-style="win31"] .textarea,
+    [data-style="win31"] .modal,
+    [data-style="win31"] .modal-close,
+    [data-style="win31"] .seg-toggle,
+    [data-style="win31"] .seg-btn,
+    [data-style="win31"] .dist-row,
+    [data-style="win31"] .timeline-row,
+    [data-style="win31"] .timeline-date,
+    [data-style="win31"] .badge,
+    [data-style="win31"] .stacked-bar,
+    [data-style="win31"] .stacked-seg,
+    [data-style="win31"] .sub-notes,
+    [data-style="win31"] .switch-row,
+    [data-style="win31"] .slider,
+    [data-style="win31"] .slider::before {
+      border-radius: 0 !important;
+    }
+
+    [data-style="win31"] .input,
+    [data-style="win31"] .select,
+    [data-style="win31"] .textarea {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    [data-style="win31"][data-theme="dark"] .input,
+    [data-style="win31"][data-theme="dark"] .select,
+    [data-style="win31"][data-theme="dark"] .textarea {
+      background: #181b1f;
+      color: #f0f0f0;
+    }
+
+    [data-style="win31"] .modal-header {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-style="win31"] .btn-primary {
+      background: var(--primary);
+      border: 1px solid #000000;
+    }
+
+    /* Style 6: LCD Retrô (Casio / Digital Hi-Fi Console) */
+    [data-style="retro"] {
+      --bg: #17191d;
+      --surface: #c8d1cd;
+      --surface-hi: #cfd8d4;
+      --surface-lo: #bcc6c1;
+      --surface-2: #24282e;
+      --border: #0b0d0f;
+      --divider: rgba(17, 20, 19, 0.35);
+      --text: #111514;
+      --muted: #394440;
+      --primary: #111514;
+      --primary-hi: #222826;
+      --primary-lo: #0c0f0e;
+      --primary-hover: #222826;
+      --primary-soft: rgba(17, 21, 20, 0.14);
+      --primary-text: #111514;
+      --warn-bg: #d3d1b8;
+      --warn-border: #0b0d0f;
+      --warn-text: #14140e;
+      --danger: #8c1d1d;
+      --danger-bg: rgba(140, 29, 29, 0.15);
+      --danger-border: #6b1515;
+      --success: #145c38;
+      --success-bg: rgba(20, 92, 56, 0.15);
+      --success-border: #145c38;
+      --neu-out: inset 0 4px 10px rgba(0, 0, 0, 0.34), 0 0 0 4px #101215, 0 2px 0 5px rgba(255, 255, 255, 0.08);
+      --neu-out-sm: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --neu-out-xs: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --neu-in: inset 0 2px 6px rgba(0, 0, 0, 0.38);
+      --neu-in-sm: inset 0 1px 4px rgba(0, 0, 0, 0.32);
+      --neu-primary: 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --radius: 6px;
+      --radius-sm: 5px;
+    }
+
+    [data-style="retro"][data-theme="dark"] {
+      --bg: #0e1013;
+      --surface: #17332d;
+      --surface-hi: #1b3b34;
+      --surface-lo: #122823;
+      --surface-2: #1f2329;
+      --border: #060809;
+      --divider: rgba(126, 244, 214, 0.25);
+      --text: #86f5d8;
+      --muted: #58b89f;
+      --primary: #86f5d8;
+      --primary-hi: #9dfbe2;
+      --primary-lo: #5bd9b8;
+      --primary-soft: rgba(134, 245, 216, 0.16);
+      --primary-text: #86f5d8;
+      --warn-bg: #29331d;
+      --warn-border: #060809;
+      --warn-text: #e2f586;
+      --danger: #ff8080;
+      --danger-bg: rgba(255, 128, 128, 0.14);
+      --danger-border: rgba(255, 128, 128, 0.38);
+      --success: #86f5d8;
+      --success-bg: rgba(134, 245, 216, 0.14);
+      --success-border: rgba(134, 245, 216, 0.35);
+      --neu-out: inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 14px rgba(134, 245, 216, 0.12), 0 0 0 4px #0a0c0e;
+    }
+
+    [data-style="retro"] body {
+      font-family: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-style="retro"] .brand h1,
+    [data-style="retro"] .brand p {
+      color: #d6dde3;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    [data-style="retro"] .brand p {
+      color: #7d8690;
+    }
+
+    [data-style="retro"] .brand-icon {
+      background: linear-gradient(180deg, #32373f 0%, #1d2026 100%);
+      border: 1px solid #090b0d;
+      color: #c8d1cd;
+      border-radius: 5px;
+    }
+
+    [data-style="retro"] .kpi-card,
+    [data-style="retro"] .card,
+    [data-style="retro"] .sub-card,
+    [data-style="retro"] .banner {
+      background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+      border: 2px solid #0b0d0f;
+    }
+
+    [data-style="retro"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+    }
+
+    [data-style="retro"] .kpi-label {
+      background: var(--text);
+      color: var(--surface);
+      padding: 2px 6px;
+      display: inline-block;
+      align-self: flex-start;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+
+    [data-style="retro"] .kpi-card.highlight-warn .kpi-label {
+      background: var(--warn-text);
+      color: var(--warn-bg);
+    }
+
+    [data-style="retro"] .kpi-value {
+      font-size: clamp(1.15rem, 3.8vw, 1.52rem);
+      letter-spacing: 0.03em;
+    }
+
+    [data-style="retro"] .btn,
+    [data-style="retro"] .icon-btn,
+    [data-style="retro"] .banner-btn,
+    [data-style="retro"] .chip {
+      background: linear-gradient(180deg, #32373f 0%, #202329 100%);
+      color: #e4e9ee;
+      border: 1px solid #090b0d;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.76rem;
+    }
+
+    [data-style="retro"] .btn-primary,
+    [data-style="retro"] .chip.active {
+      background: linear-gradient(180deg, #434a54 0%, #2b3038 100%);
+      color: #ffffff;
+      border-color: #6b7685;
+    }
+
+    [data-style="retro"][data-theme="dark"] .btn-primary,
+    [data-style="retro"][data-theme="dark"] .chip.active {
+      color: #86f5d8;
+      border-color: #58b89f;
+    }
+
+    [data-style="retro"] .mini-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--text);
+      border-radius: 3px;
+      box-shadow: none;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    [data-style="retro"] .dist-row,
+    [data-style="retro"] .timeline-row,
+    [data-style="retro"] .sub-notes,
+    [data-style="retro"] .savings-item {
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--divider);
+      box-shadow: none;
+      border-radius: 3px;
+    }
+
+    [data-style="retro"] .timeline-date,
+    [data-style="retro"] .badge {
+      background: transparent;
+      border: 1px solid var(--text);
+      color: var(--text);
+      box-shadow: none;
+      border-radius: 3px;
+    }
+
+    [data-style="retro"] .timeline-date.soon {
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    [data-style="retro"] .input,
+    [data-style="retro"] .select,
+    [data-style="retro"] .textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #0b0d0f;
+      border-radius: 4px;
+    }
+
+    [data-style="retro"] .modal {
+      background: #23272e;
+      color: #e4e9ee;
+      border: 2px solid #090b0d;
+      border-radius: 8px;
+    }
+
+    [data-style="retro"] .modal .card-sub,
+    [data-style="retro"] .modal label {
+      color: #a3adb8;
+    }
+
+    [data-style="retro"] .modal .style-opt-title {
+      color: #111514;
+    }
+
+    [data-style="retro"][data-theme="dark"] .modal .style-opt-title {
+      color: #86f5d8;
+    }
+
     /* Style Picker Modal Cards */
     .style-grid {
       display: flex;
@@ -484,6 +950,99 @@
       background: linear-gradient(180deg, #ffffff, #d9dfe8);
       border: 1px solid #8a94a3;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .style-preview.p-vintage {
+      background: #c9beb2;
+      border: 1px solid #8f8173;
+    }
+
+    .p-vintage .pv-btn-pri {
+      background: linear-gradient(180deg, #ee9248, #c9661f);
+      border: 1px solid #a65214;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(80, 40, 10, 0.3);
+    }
+
+    .p-vintage .pv-btn-sec {
+      background: linear-gradient(180deg, #f6f1e4, #ded4c1);
+      color: #463c33;
+      border: 1px solid #968878;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(58, 46, 35, 0.25);
+    }
+
+    .p-vintage .pv-toggle {
+      background: linear-gradient(180deg, #ea8a3e, #cc6820);
+      border: 1px solid #a65214;
+    }
+
+    .p-vintage .pv-toggle::after {
+      top: 2px;
+      right: 2px;
+      background: linear-gradient(180deg, #faf6ec, #dcd2be);
+      border: 1px solid #968878;
+    }
+
+    .style-preview.p-win31 {
+      background: #008080;
+      border: 2px solid #000;
+      border-radius: 0;
+    }
+
+    .p-win31 .pv-btn-pri {
+      background: #000080;
+      border: 1px solid #000;
+      border-radius: 0;
+      box-shadow: inset 1.5px 1.5px 0 #6666cc, inset -1.5px -1.5px 0 #000040;
+    }
+
+    .p-win31 .pv-btn-sec {
+      background: #c0c0c0;
+      color: #000;
+      border: 1px solid #000;
+      border-radius: 0;
+      box-shadow: inset 1.5px 1.5px 0 #fff, inset -1.5px -1.5px 0 #808080;
+    }
+
+    .p-win31 .pv-toggle {
+      background: #c0c0c0;
+      border: 1px solid #000;
+      border-radius: 0;
+      box-shadow: inset 1.5px 1.5px 0 #808080, inset -1.5px -1.5px 0 #fff;
+    }
+
+    .p-win31 .pv-toggle::after {
+      border-radius: 0;
+      top: 2px;
+      right: 2px;
+      background: #000080;
+    }
+
+    .style-preview.p-retro {
+      background: #17191d;
+      border: 2px solid #090b0d;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    .p-retro .pv-lcd {
+      background: #c8d1cd;
+      color: #111514;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .p-retro .pv-btn-sec {
+      background: linear-gradient(180deg, #32373f, #202329);
+      color: #e4e9ee;
+      border: 1px solid #090b0d;
+      border-radius: 3px;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
     }
 
     *, *::before, *::after {
@@ -2131,6 +2690,48 @@
               <span class="pv-toggle"></span>
             </div>
           </button>
+
+          <button type="button" class="style-option" data-pick-style="vintage">
+            <div class="style-opt-head">
+              <span class="style-opt-title">4. Âmbar &amp; Creme Vintage</span>
+              <span class="badge" data-style-badge="vintage" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Teclas creme retrô em relevo, fundo linho quente e acento laranja âmbar.</span>
+            <div class="style-preview p-vintage">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">ON</span>
+                <span class="pv-btn-sec">Title 2</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="style-option" data-pick-style="win31">
+            <div class="style-opt-head">
+              <span class="style-opt-title">5. Windows 3.1</span>
+              <span class="badge" data-style-badge="win31" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Clássico anos 90: desktop verde-petróleo, janelas cinza 3D sem cantos arredondados e barra azul-marinho.</span>
+            <div class="style-preview p-win31">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">OK</span>
+                <span class="pv-btn-sec">Cancelar</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="style-option" data-pick-style="retro">
+            <div class="style-opt-head">
+              <span class="style-opt-title">6. Retrô LCD Digital</span>
+              <span class="badge" data-style-badge="retro" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Estilo console/relógio digital: moldura escura, telas LCD monocromáticas (e luz noturna no modo Escuro).</span>
+            <div class="style-preview p-retro">
+              <span class="pv-lcd">R$ 370,60</span>
+              <span class="pv-btn-sec">SET</span>
+            </div>
+          </button>
         </div>
       </div>
       <div class="modal-footer">
@@ -2195,7 +2796,10 @@
       const STYLE_NAMES = {
         classic: 'Clássico Moderno',
         soft: 'Soft UI (Neumorfismo)',
-        tactile: 'Tátil (Hardware)'
+        tactile: 'Tátil (Hardware)',
+        vintage: 'Âmbar & Creme Vintage',
+        win31: 'Windows 3.1',
+        retro: 'Retrô LCD Digital'
       };
 
       const DEFAULT_CATEGORIES = [
@@ -2417,7 +3021,10 @@
         const map = {
           classic: { light: '#f8fafc', dark: '#0b1120' },
           soft: { light: '#ebeef5', dark: '#1e2433' },
-          tactile: { light: '#e9ecef', dark: '#1c2026' }
+          tactile: { light: '#e9ecef', dark: '#1c2026' },
+          vintage: { light: '#c9beb2', dark: '#26211d' },
+          win31: { light: '#008080', dark: '#103838' },
+          retro: { light: '#17191d', dark: '#0e1013' }
         };
         meta.setAttribute('content', (map[style] && map[style][theme]) || '#ebeef5');
       }
