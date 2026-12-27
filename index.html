@@ -994,6 +994,250 @@
       color: #86f5d8;
     }
 
+    /* Style 8: Flat Design */
+    [data-style="flat"] {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-hi: #ffffff;
+      --surface-lo: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --divider: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0ea5e9;
+      --primary-hi: #0ea5e9;
+      --primary-lo: #0ea5e9;
+      --primary-hover: #0284c7;
+      --primary-soft: #e0f2fe;
+      --primary-text: #0369a1;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-border: #ef4444;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --success-border: #10b981;
+      --neu-out: none;
+      --neu-out-sm: none;
+      --neu-out-xs: none;
+      --neu-in: none;
+      --neu-in-sm: none;
+      --neu-primary: none;
+      --shadow: none;
+      --radius: 10px;
+      --radius-sm: 8px;
+    }
+
+    [data-style="flat"][data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hi: #1e293b;
+      --surface-lo: #1e293b;
+      --surface-2: #334155;
+      --border: #334155;
+      --divider: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hi: #38bdf8;
+      --primary-lo: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --primary-text: #7dd3fc;
+      --warn-bg: #422006;
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+    }
+
+    [data-style="flat"] .kpi-card,
+    [data-style="flat"] .card,
+    [data-style="flat"] .sub-card,
+    [data-style="flat"] .banner,
+    [data-style="flat"] .btn,
+    [data-style="flat"] .icon-btn,
+    [data-style="flat"] .mini-btn,
+    [data-style="flat"] .chip,
+    [data-style="flat"] .modal,
+    [data-style="flat"] .modal-close,
+    [data-style="flat"] .dist-row,
+    [data-style="flat"] .timeline-row {
+      background: var(--surface);
+      box-shadow: none !important;
+      border-width: 2px;
+    }
+
+    [data-style="flat"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+    }
+
+    [data-style="flat"] .btn-primary,
+    [data-style="flat"] .chip.active,
+    [data-style="flat"] .brand-icon,
+    [data-style="flat"] .timeline-date.soon {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: none !important;
+    }
+
+    [data-style="flat"][data-theme="dark"] .btn-primary,
+    [data-style="flat"][data-theme="dark"] .chip.active,
+    [data-style="flat"][data-theme="dark"] .brand-icon {
+      color: #0f172a;
+    }
+
+    [data-style="flat"] .input,
+    [data-style="flat"] .select,
+    [data-style="flat"] .textarea {
+      background: var(--surface);
+      border-width: 2px;
+      border-radius: 8px;
+      box-shadow: none !important;
+    }
+
+    [data-style="flat"] .stacked-bar {
+      height: 12px;
+      padding: 0;
+      box-shadow: none !important;
+    }
+
+    [data-style="flat"] .slider,
+    [data-style="flat"] .slider::before {
+      box-shadow: none !important;
+    }
+
+    [data-style="flat"] .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    /* Style 9: Minimalista Clean (Editorial / Monocromático) */
+    [data-style="minimal"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-hi: #ffffff;
+      --surface-lo: #ffffff;
+      --surface-2: #fafafa;
+      --border: #eaeaea;
+      --divider: #efefef;
+      --text: #111111;
+      --muted: #737373;
+      --primary: #111111;
+      --primary-hi: #111111;
+      --primary-lo: #111111;
+      --primary-hover: #262626;
+      --primary-soft: #f5f5f5;
+      --primary-text: #111111;
+      --warn-bg: #fafafa;
+      --warn-border: #d4d4d4;
+      --warn-text: #171717;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --neu-out: none;
+      --neu-out-sm: none;
+      --neu-out-xs: none;
+      --neu-in: none;
+      --neu-in-sm: none;
+      --neu-primary: none;
+      --shadow: none;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-style="minimal"][data-theme="dark"] {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-hi: #111111;
+      --surface-lo: #111111;
+      --surface-2: #171717;
+      --border: #262626;
+      --divider: #222222;
+      --text: #f5f5f5;
+      --muted: #8a8a8a;
+      --primary: #ffffff;
+      --primary-hi: #ffffff;
+      --primary-lo: #ffffff;
+      --primary-hover: #e5e5e5;
+      --primary-soft: #1f1f1f;
+      --primary-text: #ffffff;
+      --warn-bg: #171717;
+      --warn-border: #3a3a3a;
+      --warn-text: #f5f5f5;
+    }
+
+    [data-style="minimal"] .kpi-card,
+    [data-style="minimal"] .card,
+    [data-style="minimal"] .sub-card,
+    [data-style="minimal"] .banner,
+    [data-style="minimal"] .btn,
+    [data-style="minimal"] .icon-btn,
+    [data-style="minimal"] .mini-btn,
+    [data-style="minimal"] .chip,
+    [data-style="minimal"] .modal,
+    [data-style="minimal"] .modal-close,
+    [data-style="minimal"] .dist-row,
+    [data-style="minimal"] .timeline-row {
+      background: var(--surface);
+      box-shadow: none !important;
+      border: 1px solid var(--border);
+    }
+
+    [data-style="minimal"] .kpi-card.highlight-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    [data-style="minimal"] .btn-primary,
+    [data-style="minimal"] .chip.active,
+    [data-style="minimal"] .brand-icon,
+    [data-style="minimal"] .timeline-date.soon {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: none !important;
+    }
+
+    [data-style="minimal"][data-theme="dark"] .btn-primary,
+    [data-style="minimal"][data-theme="dark"] .chip.active,
+    [data-style="minimal"][data-theme="dark"] .brand-icon,
+    [data-style="minimal"][data-theme="dark"] .timeline-date.soon {
+      color: #0a0a0a;
+    }
+
+    [data-style="minimal"] .input,
+    [data-style="minimal"] .select,
+    [data-style="minimal"] .textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: none !important;
+    }
+
+    [data-style="minimal"] .stacked-bar {
+      height: 8px;
+      padding: 0;
+      box-shadow: none !important;
+    }
+
+    [data-style="minimal"] .slider,
+    [data-style="minimal"] .slider::before {
+      box-shadow: none !important;
+    }
+
+    [data-style="minimal"] .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    [data-style="minimal"][data-theme="dark"] .switch input:checked + .slider::before {
+      background: #0a0a0a;
+    }
+
     /* Style Picker Modal Cards */
     .style-grid {
       display: flex;
@@ -1283,6 +1527,50 @@
       border-radius: 3px;
       font-size: 0.68rem;
       letter-spacing: 0.06em;
+    }
+
+    .style-preview.p-flat {
+      background: #eef2f6;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .p-flat .pv-btn-pri {
+      background: #0ea5e9;
+      border-radius: 6px;
+    }
+
+    .p-flat .pv-btn-sec {
+      background: #ffffff;
+      color: #1e293b;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .p-flat .pv-toggle {
+      background: #0ea5e9;
+    }
+
+    .style-preview.p-minimal {
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+    }
+
+    .p-minimal .pv-btn-pri {
+      background: #111111;
+      border-radius: 6px;
+    }
+
+    .p-minimal .pv-btn-sec {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+
+    .p-minimal .pv-toggle {
+      background: #111111;
     }
 
     *, *::before, *::after {
@@ -2999,6 +3287,36 @@
               <span class="pv-btn-sec">SET</span>
             </div>
           </button>
+
+          <button type="button" class="style-option" data-pick-style="flat">
+            <div class="style-opt-head">
+              <span class="style-opt-title">8. Flat Design</span>
+              <span class="badge" data-style-badge="flat" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Zero sombras e gradientes: blocos sólidos, bordas nítidas de 2px e azul vibrante.</span>
+            <div class="style-preview p-flat">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Primary</span>
+                <span class="pv-btn-sec">Secondary</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="style-option" data-pick-style="minimal">
+            <div class="style-opt-head">
+              <span class="style-opt-title">9. Clean Minimalista</span>
+              <span class="badge" data-style-badge="minimal" style="display:none;">Ativo</span>
+            </div>
+            <span class="style-opt-desc">Fundo puro, linhas ultrafinas, paleta monocromática de alto contraste e foco total na leitura.</span>
+            <div class="style-preview p-minimal">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="pv-btn-pri">Primary</span>
+                <span class="pv-btn-sec">Secondary</span>
+              </div>
+              <span class="pv-toggle"></span>
+            </div>
+          </button>
         </div>
       </div>
       <div class="modal-footer">
@@ -3067,7 +3385,9 @@
         vintage: 'Âmbar & Creme Vintage',
         win31: 'Windows 3.1',
         winxp: 'Windows XP (Luna)',
-        retro: 'Retrô LCD Digital'
+        retro: 'Retrô LCD Digital',
+        flat: 'Flat Design',
+        minimal: 'Clean Minimalista'
       };
 
       const DEFAULT_CATEGORIES = [
@@ -3293,7 +3613,9 @@
           vintage: { light: '#c9beb2', dark: '#26211d' },
           win31: { light: '#008080', dark: '#103838' },
           winxp: { light: '#0054e3', dark: '#1b1e24' },
-          retro: { light: '#17191d', dark: '#0e1013' }
+          retro: { light: '#17191d', dark: '#0e1013' },
+          flat: { light: '#eef2f6', dark: '#0f172a' },
+          minimal: { light: '#ffffff', dark: '#0a0a0a' }
         };
         meta.setAttribute('content', (map[style] && map[style][theme]) || '#ebeef5');
       }
